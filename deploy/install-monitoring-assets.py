@@ -145,6 +145,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plugin-dir", type=Path, required=True)
     parser.add_argument("--dashboard-dir", type=Path)
+    parser.add_argument("--provisioning-dir", type=Path)
     args = parser.parse_args()
     release_tag = install_plugin(args.plugin_dir, os.environ.get("KFGYR_PLUGIN_RELEASE") or "latest")
     if args.dashboard_dir:
@@ -152,6 +153,9 @@ def main():
         install_release_dashboard(args.dashboard_dir, release_tag, "machine-monitoring.json", "kfgyr-machine-monitoring")
         if version_tuple(release_tag.removeprefix("plugin-v")) >= FLEET_VERSION:
             install_release_dashboard(args.dashboard_dir, release_tag, "fleet.json", "kfgyr-fleet")
+
+    if args.provisioning_dir:
+        shutil.copytree(Path(__file__).with_name("provisioning"), args.provisioning_dir, dirs_exist_ok=True)
 
 
 if __name__ == "__main__":

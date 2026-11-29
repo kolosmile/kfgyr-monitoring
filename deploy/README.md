@@ -1,5 +1,7 @@
 # Telepítés GitHubról
 
+Coolify használatához kövesd a [két önálló Compose resource telepítési útmutatóját](coolify/README.md). Az alábbi lépések helyi, Git-checkoutból indított Docker Compose telepítéshez tartoznak.
+
 A relay és a Grafana két önálló Docker Compose projekt. Az alábbi parancsokat a `deploy` mappában futtasd az adott kiadáshoz tartozó repóból. A projekt a kiadott runner image-et és plugin ZIP-et használja. A dashboardfájlokat a checkoutból csatolja.
 
 1. Másold a `.env.example` fájlt `.env` néven, és állíts be egyedi adatbázis-, olvasó- és Grafana-jelszót, valamint legalább 32 karakteres runner API-tokent. Indítsd el az adatgyűjtési stacket: `docker compose -f compose.relay.yaml up -d`.

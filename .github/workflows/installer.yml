@@ -1,0 +1,53 @@
+name: Deployment installer image
+
+on:
+  push:
+    branches: [staging/deployment]
+    tags: ['installer-v*']
+    paths: ['deploy/**', '.github/workflows/installer.yml']
+  pull_request:
+    paths: ['deploy/**', '.github/workflows/installer.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      INSTALLER_IMAGE: ghcr.io/${{ github.repository_owner }}/kfgyr-installer
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate the two Compose definitions
+        env:
+          POSTGRES_PASSWORD: compose-check
+          GRAFANA_DB_PASSWORD: compose-check
+          GF_SECURITY_ADMIN_PASSWORD: compose-check
+          KFGYR_RUNNER_API_TOKEN: compose-check-not-a-deployment-token
+        run: |
+          docker compose -f deploy/coolify/compose.backend.yaml config --quiet
+          docker compose -f deploy/coolify/compose.frontend.yaml config --quiet
+      - name: Build and validate the installer image
+        run: |
+          docker build -f deploy/Dockerfile.installer -t "$INSTALLER_IMAGE:sha-$GITHUB_SHA" .
+          docker run --rm "$INSTALLER_IMAGE:sha-$GITHUB_SHA" python install-monitoring-assets.py --help
+          docker run --rm "$INSTALLER_IMAGE:sha-$GITHUB_SHA" python install-management.py --help
+          docker run --rm "$INSTALLER_IMAGE:sha-$GITHUB_SHA" psql --version
+      - uses: docker/login-action@v3
+        if: github.event_name == 'push'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the validated installer image
+        if: github.event_name == 'push'
+        run: |
+          docker push "$INSTALLER_IMAGE:sha-$GITHUB_SHA"
+          if [[ "$GITHUB_REF" == refs/tags/installer-v* ]]; then
+            version="${GITHUB_REF_NAME#installer-v}"
+            docker tag "$INSTALLER_IMAGE:sha-$GITHUB_SHA" "$INSTALLER_IMAGE:$version"
+            docker push "$INSTALLER_IMAGE:$version"
+          fi

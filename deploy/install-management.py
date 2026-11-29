@@ -83,6 +83,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default=os.getenv("KFGYR_GRAFANA_URL", "http://127.0.0.1:3000"))
     parser.add_argument("--org-id", type=int, default=int(os.getenv("KFGYR_ADMIN_ORG_ID", "1")))
+    parser.add_argument("--from-deployment", action="store_true", help="Use the Grafana deployment admin password")
     parser.add_argument("--remove-demo", action="store_true")
     parser.add_argument("--backup-dir", type=Path, default=Path("artifacts"))
     args = parser.parse_args()
@@ -95,10 +96,15 @@ def main():
     if token:
         auth = "Bearer " + token
     else:
-        if not sys.stdin.isatty():
-            parser.error("Use an interactive terminal or set KFGYR_GRAFANA_MANAGEMENT_TOKEN")
         username = os.getenv("KFGYR_GRAFANA_ADMIN_USER", "admin")
-        password = getpass.getpass(f"Grafana password ({username}): ")
+        if args.from_deployment:
+            password = os.getenv("GF_SECURITY_ADMIN_PASSWORD")
+            if not password:
+                parser.error("Set GF_SECURITY_ADMIN_PASSWORD for deployment setup")
+        else:
+            if not sys.stdin.isatty():
+                parser.error("Use an interactive terminal or set KFGYR_GRAFANA_MANAGEMENT_TOKEN")
+            password = getpass.getpass(f"Grafana password ({username}): ")
         auth = "Basic " + base64.b64encode(f"{username}:{password}".encode()).decode()
     request = grafana_api(base_url, args.org_id, auth)
     name = os.getenv("KFGYR_OPERATOR_TEAM_NAME", "").strip() or DEFAULT_TEAM

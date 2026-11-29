@@ -1,0 +1,22 @@
+apiVersion: 1
+datasources:
+  - name: Ladder99 TimescaleDB
+    uid: timescaledb
+    type: grafana-postgresql-datasource
+    orgId: $KFGYR_ADMIN_ORG_ID
+    access: proxy
+    url: $KFGYR_DB_ADDRESS
+    user: grafana_reader
+    isDefault: true
+    editable: false
+    jsonData:
+      database: ladder99
+      sslmode: $KFGYR_DB_SSLMODE
+      postgresVersion: 1600
+      timescaledb: true
+      timeInterval: 10s
+      maxOpenConns: 5
+      maxIdleConns: 2
+      connMaxLifetime: 14400
+    secureJsonData:
+      password: $GRAFANA_DB_PASSWORD

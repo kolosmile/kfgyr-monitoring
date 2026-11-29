@@ -1,0 +1,8 @@
+**
+!deploy/
+deploy/*
+!deploy/install-monitoring-assets.py
+!deploy/install-management.py
+!deploy/grafana-reader.psql
+!deploy/provisioning/
+!deploy/provisioning/**

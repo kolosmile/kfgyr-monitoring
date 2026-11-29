@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: KFGyR
+    orgId: $KFGYR_ADMIN_ORG_ID
+    folder: KFGyR
+    folderUid: kfgyr-managed
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /var/lib/kfgyr-assets/dashboards
