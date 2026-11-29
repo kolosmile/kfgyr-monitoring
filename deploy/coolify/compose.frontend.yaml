@@ -1,11 +1,12 @@
 services:
   monitoring-assets:
     image: ${KFGYR_INSTALLER_IMAGE:-ghcr.io/kolosmile/kfgyr-installer:1.0.0}
-    command: [python, install-monitoring-assets.py, --plugin-dir, /assets/plugins, --dashboard-dir, /assets/dashboards, --provisioning-dir, /assets/provisioning]
+    command: [python, install-monitoring-assets.py, --plugin-dir, /var/lib/grafana/plugins, --dashboard-dir, /assets/dashboards, --provisioning-dir, /assets/provisioning]
     environment:
       KFGYR_PLUGIN_RELEASE: ${KFGYR_PLUGIN_RELEASE:-latest}
     volumes:
       - grafana-assets:/assets
+      - grafana-data:/var/lib/grafana
     restart: "no"
 
   grafana:
@@ -23,7 +24,6 @@ services:
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
       GF_AUTH_ANONYMOUS_ORG_NAME: ${KFGYR_VIEWER_ORG_NAME:-Main Org.}
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/kfgyr-assets/dashboards/home.json
-      GF_PATHS_PLUGINS: /var/lib/kfgyr-assets/plugins
       GF_PATHS_PROVISIONING: /var/lib/kfgyr-assets/provisioning
       GF_USERS_DEFAULT_THEME: dark
       GF_USERS_ALLOW_SIGN_UP: ${GF_USERS_ALLOW_SIGN_UP:-true}
@@ -33,6 +33,7 @@ services:
       GF_USERS_AUTO_ASSIGN_ORG_ROLE: Viewer
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: kfgyr-monitoring-app,kfgyr-navigation-panel,kfgyr-fleet-panel
+      GF_PLUGINS_PREINSTALL_SYNC: ${GF_PLUGINS_PREINSTALL_SYNC:-}
       GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD:?}
       KFGYR_RUNNER_API_TOKEN: ${KFGYR_RUNNER_API_TOKEN:?}
       KFGYR_DB_ADDRESS: ${KFGYR_DB_ADDRESS:-kfgyr-db:5432}
