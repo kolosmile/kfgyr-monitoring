@@ -18,6 +18,16 @@ A GitHubon kiadott installer image tartalmazza a repóban karbantartott provisio
 
 Magánhálózati MTConnect agenthez add meg a szükséges címtartományt a backend `KFGYR_AGENT_ALLOWED_NETWORKS` változójában. IPv4 felderítéshez az engedélyezett tartományokat a `KFGYR_DISCOVERY_NETWORKS` változóban állíthatod be. Az alapértelmezett nyilvános agent host a `demo.mtconnect.org`.
 
-A `GF_SECURITY_ADMIN_PASSWORD` új Grafana-adatbázisnál állítja be a kezdőjelszót. Ha a Grafanában megváltoztatod, a következő deploy előtt a Coolifyban is frissítsd, mert a kezelői csapatot beállító szolgáltatás ezzel hitelesít.
+## Grafana-adminjelszó cseréje
+
+A `GF_SECURITY_ADMIN_PASSWORD` új Grafana-adatbázisnál állítja be a kezdőjelszót. A `grafana-management` minden futásakor az `admin` fiókkal és ezzel a jelszóval hitelesít a Grafana belső API-ján, HTTP Basic Auth használatával.
+
+A jelszót a Grafana felületén módosítsd, majd ugyanazt az értéket mentsd el a Coolify **frontend → Environment Variables → GF_SECURITY_ADMIN_PASSWORD** mezőjében a következő deploy előtt. A Coolify-változó módosítása önmagában nem írja át a meglévő Grafana-fiók jelszavát. Eltérő jelszónál a `grafana-management` hitelesítési hibával leáll.
+
+## A telepítőkonténerek állapota
+
+A `database-init`, a `monitoring-assets` és a `grafana-management` sikeres futás után leáll. Az `Exited` állapot a sikeres futás végén normális, a konténer naplója visszanézhető a Coolifyban. A Compose a `database-init` és a `monitoring-assets` sikeres befejezésére vár a relay, illetve a Grafana indítása előtt.
+
+## Meglévő telepítés átvétele
 
 Meglévő telepítés átvételekor a három tartós kötet nevét és a meglévő titkokat ellenőrizd az átállás előtt. A `database-init` a Coolifyban megadott `GRAFANA_DB_PASSWORD` értékét alkalmazza az olvasói szerepre. A friss telepítés lépései új, üres kötetekre vonatkoznak.
