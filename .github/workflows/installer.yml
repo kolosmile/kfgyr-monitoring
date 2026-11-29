@@ -2,7 +2,7 @@ name: Deployment installer image
 
 on:
   push:
-    branches: [staging/deployment]
+    branches: [main]
     tags: ['installer-v*']
     paths: ['deploy/**', '.github/workflows/installer.yml']
   pull_request:
