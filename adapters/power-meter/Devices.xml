@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MTConnectDevices xmlns="urn:mtconnect.org:MTConnectDevices:2.5">
+  <Header creationTime="2026-12-02T00:00:00Z" sender="KFGYR" instanceId="1" version="2.5.0" bufferSize="131072"/>
+  <Devices>
+    <Device id="power_meter" name="power-meter" uuid="kfgyr-three-phase-meter">
+      <Description>Three-phase power meter with calibrated RMS current, RMS voltage and active power.</Description>
+      <DataItems>
+        <DataItem id="availability" name="avail" category="EVENT" type="AVAILABILITY"/>
+        <DataItem id="I_L1" name="I_L1" category="SAMPLE" discrete="true" type="AMPERAGE" units="AMPERE_AC"/>
+        <DataItem id="I_L2" name="I_L2" category="SAMPLE" discrete="true" type="AMPERAGE" units="AMPERE_AC"/>
+        <DataItem id="I_L3" name="I_L3" category="SAMPLE" discrete="true" type="AMPERAGE" units="AMPERE_AC"/>
+        <DataItem id="I_total" name="I_total" category="SAMPLE" discrete="true" type="AMPERAGE" units="AMPERE_AC"/>
+        <DataItem id="U_L1" name="U_L1" category="SAMPLE" discrete="true" type="VOLTAGE" units="VOLT_AC"/>
+        <DataItem id="U_L2" name="U_L2" category="SAMPLE" discrete="true" type="VOLTAGE" units="VOLT_AC"/>
+        <DataItem id="U_L3" name="U_L3" category="SAMPLE" discrete="true" type="VOLTAGE" units="VOLT_AC"/>
+        <DataItem id="U_total" name="U_total" category="SAMPLE" discrete="true" type="VOLTAGE" units="VOLT_AC"/>
+        <DataItem id="P_L1" name="P_L1" category="SAMPLE" discrete="true" type="WATTAGE" units="WATT"/>
+        <DataItem id="P_L2" name="P_L2" category="SAMPLE" discrete="true" type="WATTAGE" units="WATT"/>
+        <DataItem id="P_L3" name="P_L3" category="SAMPLE" discrete="true" type="WATTAGE" units="WATT"/>
+        <DataItem id="P_total" name="P_total" category="SAMPLE" discrete="true" type="WATTAGE" units="WATT"/>
+      </DataItems>
+    </Device>
+  </Devices>
+</MTConnectDevices>
