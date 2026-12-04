@@ -1,7 +1,7 @@
 name: kfgyr-relay
 services:
   db:
-    image: timescale/timescaledb:2.30.3-pg16
+    image: timescale/timescaledb:2.32.2-pg16
     environment:
       POSTGRES_DB: ladder99
       POSTGRES_USER: ladder99

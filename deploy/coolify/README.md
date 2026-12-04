@@ -31,3 +31,7 @@ A `database-init`, a `monitoring-assets` és a `grafana-management` sikeres fut�
 ## Meglévő telepítés átvétele
 
 Meglévő telepítés átvételekor mentsd el a régi Compose-konfigurációt, és ellenőrizd a három tartós kötet tényleges Docker-nevét. A backend `timescaledb-data` és `relay-config`, valamint a frontend `grafana-data` kötetdefiníciójánál állítsd be az `external: true` opciót és a meglévő kötet nevét a `name` mezőben. Add meg a Coolifyban a meglévő adatbázis-jelszavakat, a runner tokent és az aktuális Grafana-adminjelszót. A Grafana eléréséhez őrizd meg a korábbi proxybeállítást vagy portleképezést. A `GF_PLUGINS_PREINSTALL_SYNC` listájából vedd ki a régi `kfgyr-monitoring-app` bejegyzést, ha szerepel benne. A KFGyR plugin telepítését a `monitoring-assets` végzi, a listában a külső pluginok maradnak. A `database-init` a Coolifyban megadott `GRAFANA_DB_PASSWORD` értékét alkalmazza az olvasói szerepre. A friss telepítés lépései új, üres kötetekre vonatkoznak.
+
+## TimescaleDB frissítése
+
+Meglévő adatbázis frissítése előtt készíts mentést. Az image cseréje után minden olyan adatbázisban, amelyben telepítve van a TimescaleDB-bővítmény, futtasd az `ALTER EXTENSION timescaledb UPDATE;` parancsot új `psql -X` munkamenet első utasításaként. A `database-init` és a relay indítását ezután lehet újrapróbálni. Ellenőrizd a bővítmény verzióját és a friss mérések beérkezését. [TimescaleDB frissítése Dockerben](https://github.com/timescale/docs/blob/latest/self-hosted/upgrades/upgrade-docker.md)
